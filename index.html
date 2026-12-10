@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ji")</script>
+<script>document.documentElement.classList.add("ji")</script>
 <title>Collision Repair &amp; Car Repaint in Davao City | SpeedLimits</title>
 <meta name="description" content="SpeedLimits Auto Parts Repair Services, Bajada, Davao City: collision repair, body repair, repaint, mechanical, aircon and electrical. Free check-up. Call 0998 347 2544.">
 <meta name="robots" content="noindex, nofollow">
@@ -479,6 +479,19 @@ h1,h2,h3{font-family:Tomorrow,'Hanken Grotesk',sans-serif;font-style:italic;font
 .hero>.bw>span,.ji .hero>.bw>span{transform:none}
 .hero .hvis{order:3;margin-top:36px}
 }
+
+/* reduced motion: the hero intro still plays once, as fades and wipes with no shaking, sliding or blur */
+@media (prefers-reduced-motion:reduce){
+.ji .hero h1 .w{animation:fadein .5s ease both}
+.ji .hero .frame{animation:none}
+.ji .hero h1 .l2{animation:wipe .7s ease .55s both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.ji .hero .lead,.ji .hero .ctas,.ji .hero .facts{animation-name:fadein}
+.ji .hero>.bw>span{animation:none}
+.ji .hero>.bw>span i{animation:revon .18s calc(.55s + var(--i) * .075s) both,revoff .7s 2.35s forwards}
+.ji .hero>.bw>span i:nth-child(n+9){animation-name:revhot,revoffhot}
+.ji .hero .frame>h1::before{animation:fadein .4s 1.85s both}
+}
 </style>
 </head>
 <body>
@@ -630,7 +643,7 @@ dr.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>se
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(dr.classList.contains('open'))setMenu(false);if(!lb.hidden)closeLb()}});
 
 /* hero: wreck -> rebuilt wipe */
-const rf=$('#rf'),tb=$$('.rtog button');let auto=!RM,timer;
+const rf=$('#rf'),tb=$$('.rtog button');let auto=true,timer;
 function show(v){if(rf.dataset.state===v)return;rf.classList.add('moving');rf.dataset.state=v;tb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));clearTimeout(rf._m);rf._m=setTimeout(()=>rf.classList.remove('moving'),RM?380:1280)}
 tb.forEach(b=>b.onclick=()=>{auto=false;clearInterval(timer);show(b.dataset.v)});
 /* play once when the photo is on screen: before -> after -> before -> after */
